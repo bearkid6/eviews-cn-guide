@@ -1,23 +1,40 @@
+[在线阅读](https://bearkid6.github.io/eviews-cn-guide/)
+
 # EViews 中文实操手册
 
 给计量经济学初学者的一份中文操作说明：用 EViews 7.2 把截面、时间序列和面板作业做完，菜单和命令并列，并标明新版本哪里不一样。
 
-[![文档 CC BY-SA 4.0](https://img.shields.io/badge/文档-CC%20BY--SA%204.0-lightgrey.svg)](LICENSES/CC-BY-SA-4.0.txt)
-[![代码与程序 MIT](https://img.shields.io/badge/代码与程序-MIT-blue.svg)](LICENSES/MIT.txt)
+[![文档、对照表、速查表：CC BY-SA 4.0](https://img.shields.io/badge/文档、对照表、速查表-CC%20BY--SA%204.0-lightgrey.svg)](LICENSES/CC-BY-SA-4.0.txt)
+[![代码、程序、示例数据：MIT](https://img.shields.io/badge/代码、程序、示例数据-MIT-blue.svg)](LICENSES/MIT.txt)
 [![以 EViews 7.2 为主](https://img.shields.io/badge/EViews-7.2%20为主-orange.svg)](docs/to-verify.md)
 
+仓库侧栏的 License 会显示 **Other**。GitHub 遇到两份不同的许可证时，不会收成其中一份。上面两枚徽章就是划分：文档、对照表、速查表是 CC BY-SA 4.0；脚本、`.prg` 和示例 CSV 是 MIT。
+
+<a id="nav"></a>
+
+## 内容导航
+
+| 章 | 覆盖什么 |
+| --- | --- |
+| [第 1 章](docs/01-install-and-interface.md) | 安装、主窗口、Sample 和 Range |
+| [第 2 章](docs/02-workfile.md) | 截面、年度、季度、月度、平衡面板 |
+| [第 3 章](docs/03-import.md) | 导入 Excel、CSV |
+| [第 4 章](docs/04-generate-series.md) | `genr`、对数、差分、滞后 |
+| [第 5 章](docs/05-descriptive-and-graphs.md) | 描述统计与图形 |
+| [第 6 章](docs/06-ols.md) | OLS，以及输出表每一行的含义 |
+| [第 7 章](docs/07-hypothesis-tests.md) | Wald、White、BPG、DW、LM、多重共线 |
+| [第 8 章](docs/08-time-series.md) | ADF、PP、协整、ARIMA、VAR、Granger |
+| [第 9 章](docs/09-panel.md) | 固定效应、随机效应、Hausman |
+| [第 10 章](docs/10-logit-probit.md) | Logit、Probit |
+| [第 11 章](docs/11-troubleshooting.md) | 常见报错与排查 |
+| [命令速查](cheatsheet/commands.md)、[一页打印版](cheatsheet/printable.md) | 按用途分类的命令 |
+| [对照表](glossary/README.md) | 菜单、对话框、输出表的中英对照 |
+| [示例数据与程序](examples/README.md) | 合成 CSV 和对应的 `.prg` |
+| [待核实清单](docs/to-verify.md) | 还不能当成 7.2 定论的条目 |
+
+每章都是「菜单一步一步」加上「可以复制的命令」。截图位置留了文件名，仓库里没有伪造的界面图，欢迎按 [命名约定](docs/images/README.md) 补真图。
+
 这不是汉化包。界面保持英文，[中英对照表](glossary/README.md) 用来查菜单、对话框和输出表。汉化软件会碰到许可问题，所以不提供、也不链接任何汉化补丁。
-
-<a id="toc"></a>
-
-## 目录
-
-- [五分钟跑通第一个 OLS](#quickstart)
-- [内容导航](#nav)
-- [版本说明](#versions)
-- [许可](#license)
-- [贡献](#contrib)
-- [致谢与免责声明](#thanks)
 
 <a id="quickstart"></a>
 
@@ -36,7 +53,9 @@
 
 R² 约 0.937，进入估计的观测数应是 200。差到小数点后第一位，就回到第 3 章检查导入。
 
-### 菜单
+### 用菜单做
+
+按下面的菜单做即可。
 
 1. 启动 EViews。`Help > About EViews` 看版本。
 2. `File > Open > Foreign Data as Workfile`，选 [examples/data/ols_cross_section.csv](examples/data/ols_cross_section.csv)。7.2 若没有这项，用 `File > Import > Import from file`。向导里让**第一行作为变量名**。
@@ -51,9 +70,11 @@ wage c educ exper female
 
 `c` 是截距。不写它，就是过原点回归，系数会对不上表。
 
-### 命令
+现行官网的 Student Version Lite 不能运行程序，也不能保存工作文件。Lite 上只走菜单，把系数抄下来。
 
-先把目录改到数据文件夹（路径改成你自己的）：
+### 用命令做（可选）
+
+会写命令、并且用的不是 Student Version Lite 时，可以不点菜单。先把目录改到数据文件夹（路径改成你自己的）：
 
 ```text
 cd "D:\evdata"
@@ -64,31 +85,6 @@ show eq_wage
 ```
 
 同一段命令在 [examples/prg/00_quick_ols.prg](examples/prg/00_quick_ols.prg)。`wfopen` 读这种 CSV 没有在 7.2 上实机跑过，失败就用上面的菜单，这是已知的空白，记在 [待核实清单](docs/to-verify.md)。
-
-现行官网的 Student Version Lite 不能运行程序，也不能保存工作文件。Lite 上只走菜单，把系数抄下来。
-
-<a id="nav"></a>
-
-## 内容导航
-
-| 你想做的事 | 去哪里 |
-| --- | --- |
-| 认识窗口、Sample 和 Range | [第 1 章](docs/01-install-and-interface.md) |
-| 截面 / 年度 / 季度 / 月度 / 面板工作文件 | [第 2 章](docs/02-workfile.md) |
-| 导入 Excel、CSV | [第 3 章](docs/03-import.md) |
-| `genr`、对数、差分、滞后 | [第 4 章](docs/04-generate-series.md) |
-| 描述统计和图形 | [第 5 章](docs/05-descriptive-and-graphs.md) |
-| OLS，以及输出表每一行是什么意思 | [第 6 章](docs/06-ols.md) |
-| Wald、White、BPG、DW、LM、多重共线 | [第 7 章](docs/07-hypothesis-tests.md) |
-| ADF、PP、协整、ARIMA、VAR、Granger | [第 8 章](docs/08-time-series.md) |
-| 固定效应、随机效应、Hausman | [第 9 章](docs/09-panel.md) |
-| Logit、Probit | [第 10 章](docs/10-logit-probit.md) |
-| 报错了先看这里 | [第 11 章](docs/11-troubleshooting.md) |
-| 只查命令 | [速查表](cheatsheet/commands.md)、[打印版](cheatsheet/printable.md) |
-| 菜单或输出上的英文不认识 | [对照表](glossary/README.md) |
-| 例子数据和 `.prg` | [examples](examples/README.md) |
-
-每章都是「菜单一步一步」加上「可以复制的命令」。截图位置留了文件名，仓库里没有伪造的界面图，欢迎按 [命名约定](docs/images/README.md) 补真图。
 
 <a id="versions"></a>
 
@@ -114,7 +110,7 @@ show eq_wage
 - 教程、对照表、速查表和其他 Markdown 说明： [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)
 - `examples/generate_data.py`、`examples/prg` 里的程序，以及脚本生成的 CSV： [MIT](LICENSES/MIT.txt)
 
-说明写在 [LICENSE](LICENSE)。
+说明写在 [LICENSE](LICENSE)。适用哪一类文件，以这份说明为准，不因为侧栏显示 Other 而改变。
 
 <a id="contrib"></a>
 

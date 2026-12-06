@@ -1,0 +1,48 @@
+name: 报错纠正
+description: 菜单、命令、对话框、报错原文或例子和软件不一致
+title: "[纠正] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你对着软件核对。请不要粘贴序列号、注册码或破解信息。官方手册请不要大段抄录，用自己的话描述差异即可。
+  - type: input
+    id: version
+    attributes:
+      label: EViews 版本
+      description: 打开 Help > About EViews，写下版本号。例如 7.2、10、13.0。
+      placeholder: "7.2"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 手册位置
+      description: 文件路径和小节标题。
+      placeholder: docs/06-ols.md 输出表
+    validations:
+      required: true
+  - type: textarea
+    id: manual
+    attributes:
+      label: 手册现在怎么写
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 软件里实际是什么
+      description: 请写菜单或报错的英文原文。截图可以直接拖进这个框。
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 差异属于哪一种
+      options:
+        - 7.2 上就不对
+        - 7.2 对，但更新版本变了
+        - 命令能跑，菜单用词不同
+        - 其他
+    validations:
+      required: true

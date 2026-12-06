@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 待核实清单
+    url: https://github.com/bearkid6/eviews-cn-guide/blob/main/docs/to-verify.md
+    about: 先看这里，很多尚未对着 7.2 屏幕确认的条目已经列出来了。

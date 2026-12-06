@@ -1,0 +1,29 @@
+name: 补充内容
+description: 提议新的章节、对照表条目、命令或示例
+title: "[补充] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        说明你希望补上什么，以及它帮初学者解决哪一步。不要附上官方手册的原文摘录。
+  - type: input
+    id: version
+    attributes:
+      label: 你用的 EViews 版本
+      placeholder: "7.2"
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: 现在缺什么
+      description: 例如某一条菜单没有中文、某一类报错没有写进第 11 章。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你建议怎么写
+      description: 若涉及命令，请给出你在该版本里实际运行过的写法。没运行过请明确说「还没在软件里试」。
+    validations:
+      required: true

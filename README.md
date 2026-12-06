@@ -1,3 +1,5 @@
+[在线阅读](https://bearkid6.github.io/eviews-cn-guide/)
+
 # EViews 中文实操手册
 
 给计量经济学初学者的一份中文操作说明：用 EViews 7.2 把截面、时间序列和面板作业做完，菜单和命令并列，并标明新版本哪里不一样。

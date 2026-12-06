@@ -15,7 +15,7 @@ eq_wage.hist
 eq_wage.varinf
 eq_wage.reset(1)
 
-equation eq_het.ls(cov=white) wage_het c educ exper female
+equation eq_het.ls(h) wage_het c educ exper female
 eq_het.white(c)
 
 equation eq_col.ls wage c educ exper female educ_m

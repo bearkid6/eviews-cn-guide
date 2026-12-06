@@ -29,7 +29,7 @@ eq_wage.wald c(3)=0, c(4)=0
 
 > 截图位 `docs/images/ch07-wald.png`。
 
-Wald 用的是你这次估计的协方差。若下面的异方差检验已经拒绝，而你仍用经典标准误做 Wald，约束检验和 t 检验一样不可靠。先改用 `ls(cov=white)` 再做 Wald。
+Wald 用的是你这次估计的协方差。若下面的异方差检验已经拒绝，而你仍用经典标准误做 Wald，约束检验和 t 检验一样不可靠。先改用 `ls(h)`（新版本写 `ls(cov=white)`）再做 Wald。
 
 ## 异方差：White 和 BPG
 
@@ -69,10 +69,10 @@ Breusch-Pagan-Godfrey 把残差平方对**原来的解释变量**做辅助回归
 原假设是同方差。p 值很小则拒绝。拒绝之后，系数可以仍报告 OLS 的那一组，标准误改成：
 
 ```text
-equation eq_het_w.ls(cov=white) wage_het c educ exper female
+equation eq_het_w.ls(h) wage_het c educ exper female
 ```
 
-White 标准误和 White **检验**不是一步。检验回答「要不要怀疑经典标准误」，`cov=white` 回答「换成不容易被异方差带偏的标准误」。
+White 标准误和 White **检验**不是一步。检验回答「要不要怀疑经典标准误」，`ls(h)` 回答「换成不容易被异方差带偏的标准误」。
 
 > 截图位 `docs/images/ch07-white.png`。
 

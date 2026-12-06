@@ -27,7 +27,7 @@
 16. **`read` 认不认 `.csv` 扩展名。** EViews 12 命令参考的 `read` 类型表列出了文本、Lotus 和 xls，并说省略 `t=` 时按扩展名判断。csv 是否在 7.2 的判断范围内，未知。
 17. **单位根滞后准则的选项名。** EViews 12 命令参考正文写 `lagmethod=sic`，同一节示例仍出现 `infosel=sic`。2016-03-08 官方论坛回复称程序里应使用 `lagmethod=`。7.2 认哪一个，未知。固定滞后 `lag=整数` 的示例在该参考书中写得很明确，教程的可运行命令优先用 `lag=`。
 18. **`pagestruct` 的 `freq=d`。** 同一本 EViews 12 命令参考里，`wfcreate` 写明字母 `D` 表示 5 日日度是 EViews 7 **之前**的旧规则；`pagestruct` 的 `freq=d` 却仍注解成 5 日日度。日度数据不要照抄 `freq=d`，用对话框。
-19. **`ls` 的 HAC 细项。** `cov=white` 与 `cov=hac` 出现在 EViews 12 的 `ls` 说明和示例里，White 与 Newey-West 也是 7.2 时代就有的选项。`covkern`、`covbw` 等核函数细项是否被 7.2 接受，未知。教程正文只用 `cov=white` 和 `cov=hac`。
+19. **`ls` 稳健标准误的选项名。** 7.2 时代的写法是 `ls(h)`（White）和 `ls(n)`（Newey-West）；`cov=white`、`cov=hac` 是 EViews 8 及以后帮助里的写法，7.2 很可能不认，教程正文因此改用 `h`、`n`。待核实两点：新版本是否仍接受 `h`、`n`（按惯例作为旧写法保留，未实机确认）；`covkern`、`covbw` 等核函数细项是否只在新版本有。
 20. **`hettest` 与 `white` 是否在 7.2 都能用。** 两者都在 EViews 12 对象参考里。更老的专用命令是 `eq.white` 与 `eq.white(c)`。7.2 若拒绝 `hettest`，改用 `white`。
 21. **二值模型稳健标准误的选项名。** 现行 `binary` 帮助把 `h` 标成 legacy，把 `cov=huber` 标成现行写法。7.2 更可能接受 `h`。教程让读者用对话框里的协方差选项，不把 `cov=huber` 写成 7.2 的唯一写法。
 22. **7.2 有没有命令可以一次算出 logit 的平均边际效应。** 教程只给出 p(1-p) 乘系数的手算近似，并说明这不是菜单上的一行。

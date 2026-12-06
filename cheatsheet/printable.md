@@ -38,7 +38,7 @@ scat x y
 
 ```text
 equation eq.ls y c x1 x2
-equation eq.ls(cov=white) y c x1 x2
+equation eq.ls(h) y c x1 x2
 eq.makeresids r
 eq.forecast yhat
 eq.wald c(2)=0, c(3)=0

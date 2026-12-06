@@ -102,10 +102,12 @@ eq_wage.forecast wage_hat
 异方差的检验在第 7 章。若你已经决定报告 White 标准误，估计时写：
 
 ```text
-equation eq_w.ls(cov=white) wage c educ exper female
+equation eq_w.ls(h) wage c educ exper female
 ```
 
-系数与普通 OLS 相同，变的是标准误、t 和 p 值。菜单在估计对话框的 Options 页，协方差矩阵选 White。HAC（Newey-West）用 `cov=hac`，那是给时间序列准备的，这一章的截面例子不要用。
+系数与普通 OLS 相同，变的是标准误、t 和 p 值。菜单在估计对话框的 Options 页，协方差矩阵选 White。HAC（Newey-West）用 `ls(n)`，那是给时间序列准备的，这一章的截面例子不要用。
+
+`h`、`n` 是 7.2 的写法。EViews 8 及以后的帮助改写成 `cov=white`、`cov=hac`，同学用新版本时会看到这种写法，意思一样。
 
 ## 练习
 

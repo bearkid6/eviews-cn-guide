@@ -35,7 +35,7 @@ EViews 的表头是英文缩写。下面按「屏幕上的字 → 中文 → 这
 | Hannan-Quinn criter. | 汉南–奎因准则 | 表头常被截短成 criter. |
 | Durbin-Watson stat | 德宾–沃森统计量 | 靠近 2 表示一阶残差相关弱。有滞后因变量时不要用它下结论。截面数据不要解释它 |
 
-使用 `cov=white` 之后，系数不变，Std. Error、t、Prob. 会变。表头附近会注明协方差是 White。作业里要写你用的是哪一种。
+使用 White 标准误（`ls(h)`）之后，系数不变，Std. Error、t、Prob. 会变。表头附近会注明协方差是 White。作业里要写你用的是哪一种。
 
 ## Wald、LM、异方差检验
 

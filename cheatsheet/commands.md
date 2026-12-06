@@ -44,8 +44,8 @@
 | 目的 | 命令 |
 | --- | --- |
 | 估计并命名 | `equation eq1.ls y c x1 x2` |
-| White 标准误 | `equation eq1.ls(cov=white) y c x1 x2` |
-| HAC 标准误 | `equation eq1.ls(cov=hac) y c x1 x2` |
+| White 标准误 | `equation eq1.ls(h) y c x1 x2`（8 及以后也可写 `ls(cov=white)`） |
+| HAC 标准误 | `equation eq1.ls(n) y c x1 x2`（8 及以后也可写 `ls(cov=hac)`） |
 | 对数因变量 | `equation eq1.ls log(y) c x1` |
 | 交互项 | `equation eq1.ls y c x1 x2 x1*x2` |
 | 残差序列 | `eq1.makeresids r` |

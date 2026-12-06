@@ -74,8 +74,8 @@ Options 页里和标准误有关的：
 | --- | --- | --- |
 | Coefficient covariance matrix | 系数协方差 | |
 | Ordinary | 普通 | 经典标准误 |
-| White | 怀特 | 异方差稳健，`cov=white` |
-| HAC (Newey-West) | 异方差自相关一致，纽威–韦斯特 | `cov=hac`。给时间序列 |
+| White | 怀特 | 异方差稳健，命令选项 `h`（新版本 `cov=white`） |
+| HAC (Newey-West) | 异方差自相关一致，纽威–韦斯特 | 命令选项 `n`（新版本 `cov=hac`）。给时间序列 |
 | Huber-White | 胡伯–怀特 | 二值模型里的稳健标准误。7.2 的命令选项名见待核实清单 |
 | Max iterations | 最大迭代次数 | ARMA 和 logit 不收敛时可以加大 |
 | Convergence | 收敛准则 | 一般不用改 |
